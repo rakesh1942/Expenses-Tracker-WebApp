@@ -51,6 +51,9 @@ jobs:
           mysql -h 127.0.0.1 -u root -pTest@123 expenses_tracker < sql_script.sql
         continue-on-error: true
 
+      - name: Create test resources directory
+        run: mkdir -p src/test/resources
+
       - name: Create test properties file
         run: |
           cat > src/test/resources/application-test.properties << 'EOF'
